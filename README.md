@@ -1,31 +1,29 @@
-Arabic Hate Speech Detection using MARBERT
-A complete deep learning project for detecting hate speech in Arabic text using the MARBERT model from Hugging Face Transformers. This project features advanced CUDA support, mixed precision training, and comprehensive evaluation tools.
+# Arabic Hate Speech Detection using AraBERT
 
-🎯 Project Overview
+A complete deep learning project for detecting hate speech in Arabic text using the AraBERT model from Hugging Face Transformers. This project features advanced CUDA support, mixed precision training, and comprehensive evaluation tools.
+
+## 🎯 Project Overview
+
 This project implements a state-of-the-art Arabic hate speech detection system using:
 
-Model: aubmindlab/bert-base-marbertv02 (MARBERT v2)
+- **Model**: `aubmindlab/bert-base-arabertv02` (AraBERT v2)
+- **Dataset**: `manueltonneau/arabic-hate-speech-superset`
+- **Framework**: PyTorch + Hugging Face Transformers
+- **Task**: Binary classification (Hate Speech vs. Not Hate Speech)
+- **Hardware**: Full CUDA support with mixed precision training
+- **Performance**: Optimized for both CPU and GPU execution
 
-Dataset: manueltonneau/arabic-hate-speech-superset
+## 📁 Project Structure
 
-Framework: PyTorch + Hugging Face Transformers
-
-Task: Binary classification (Hate Speech vs. Not Hate Speech)
-
-Hardware: Full CUDA support with mixed precision training
-
-Performance: Optimized for both CPU and GPU execution
-
-📁 Project Structure
-text
+```
 arabic_hate_speech_detection/
 ├── data/                          # Data storage and sample datasets
 │   └── sample_arabic_hate_speech/ # Sample data files
 │       ├── train.json            # Training data
 │       └── test.json             # Test data
 ├── models/                        # Trained model checkpoints
-│   ├── marbert_hate_speech_model_epoch_*.pt  # Epoch checkpoints
-│   └── best_marbert_model.pt     # Best model checkpoint
+│   ├── arabert_hate_speech_model_epoch_*.pt  # Epoch checkpoints
+│   └── best_arabert_model.pt     # Best model checkpoint
 ├── results/                       # Training logs, metrics, and plots
 │   ├── training.log              # Training progress logs
 │   ├── loss_curve.png            # Training curves visualization
@@ -36,7 +34,7 @@ arabic_hate_speech_detection/
 │   ├── __init__.py
 │   ├── config.py                 # Configuration parameters and device settings
 │   ├── dataset.py                # Data loading and preprocessing
-│   ├── model.py                  # MARBERT model definition and management
+│   ├── model.py                  # AraBERT model definition and management
 │   ├── train.py                  # Training pipeline with mixed precision
 │   ├── evaluate.py               # Comprehensive evaluation pipeline
 │   └── utils.py                  # Utility functions and device management
@@ -45,16 +43,23 @@ arabic_hate_speech_detection/
 ├── CUDA_GUIDE.md                 # Detailed CUDA usage guide
 ├── *.log                         # Various log files
 └── README.md                     # This file
-🚀 Quick Start
-1. Installation
-bash
+```
+
+## 🚀 Quick Start
+
+### 1. Installation
+
+```bash
 # Clone or download the project
 cd arabic_hate_speech_detection
 
 # Install dependencies
 pip install -r requirements.txt
-2. Training
-bash
+```
+
+### 2. Training
+
+```bash
 # Train the model with default settings (automatic device selection)
 python main.py --mode train
 
@@ -77,8 +82,11 @@ python main.py --mode train --force-cpu
 # Set "loss_function": "weighted" for class imbalance
 # Set "loss_function": "focal" for hard examples
 # Set "use_sampler": true for oversampling
-3. Evaluation
-bash
+```
+
+### 3. Evaluation
+
+```bash
 # Evaluate the trained model
 python main.py --mode evaluate
 
@@ -91,8 +99,11 @@ python main.py --mode evaluate --batch-size 32
 # Evaluate with custom threshold (configure in config.json)
 # Set "threshold": 0.3 for more sensitive detection
 # Set "threshold": 0.7 for more conservative detection
-4. Prediction
-bash
+```
+
+### 4. Prediction
+
+```bash
 # Predict on a single text
 python main.py --mode predict --text "هذا نص عربي للاختبار"
 
@@ -102,40 +113,40 @@ python main.py --mode predict --text "أنت شخص سيء جداً"
 
 # Predict with specific device
 python main.py --mode predict --text "النص هنا" --device cuda:0
-🆕 Enhanced Features
-Loss Functions
+```
+
+## 🆕 Enhanced Features
+
+### Loss Functions
+
 The project now supports multiple loss functions to handle different scenarios:
 
-Cross-Entropy Loss (ce): Standard loss for balanced datasets
+- **Cross-Entropy Loss (`ce`)**: Standard loss for balanced datasets
+- **Weighted Cross-Entropy (`weighted`)**: Automatically computes class weights for imbalanced datasets
+- **Focal Loss (`focal`)**: Advanced loss function that focuses on hard-to-classify examples
 
-Weighted Cross-Entropy (weighted): Automatically computes class weights for imbalanced datasets
+### Threshold Tuning
 
-Focal Loss (focal): Advanced loss function that focuses on hard-to-classify examples
-
-Threshold Tuning
 Configure probability thresholds for classification:
 
-Default: Uses argmax (threshold = 0.5)
+- **Default**: Uses argmax (threshold = 0.5)
+- **Custom Threshold**: Set any threshold between 0.0 and 1.0
+- **Multiple Threshold Testing**: Evaluate performance across different thresholds
+- **Best Threshold Selection**: Automatically find optimal threshold based on F1-score
 
-Custom Threshold: Set any threshold between 0.0 and 1.0
+### Class Imbalance Handling
 
-Multiple Threshold Testing: Evaluate performance across different thresholds
-
-Best Threshold Selection: Automatically find optimal threshold based on F1-score
-
-Class Imbalance Handling
 Advanced techniques for handling imbalanced datasets:
 
-WeightedRandomSampler: Oversamples minority class during training
+- **WeightedRandomSampler**: Oversamples minority class during training
+- **Class Weight Computation**: Automatic calculation of inverse frequency weights
+- **Configurable Sampling**: Enable/disable weighted sampling via configuration
 
-Class Weight Computation: Automatic calculation of inverse frequency weights
+### Configuration Options
 
-Configurable Sampling: Enable/disable weighted sampling via configuration
+New configuration parameters in `config.json`:
 
-Configuration Options
-New configuration parameters in config.json:
-
-json
+```json
 {
   "loss_function": "ce", // "ce", "weighted", or "focal"
   "threshold": 0.5, // Probability threshold for classification
@@ -143,12 +154,15 @@ json
   "focal_alpha": 1.0, // Alpha parameter for focal loss
   "focal_gamma": 2.0 // Gamma parameter for focal loss
 }
-⚙️ Configuration
-The project uses a centralized configuration system in src/config.py and config.json. Key parameters:
+```
 
-python
+## ⚙️ Configuration
+
+The project uses a centralized configuration system in `src/config.py` and `config.json`. Key parameters:
+
+```python
 # Model Configuration
-model_name = "aubmindlab/bert-base-marbertv02"
+model_name = "aubmindlab/bert-base-arabertv02"
 max_length = 128
 num_labels = 2
 
@@ -175,312 +189,92 @@ eval_steps = 500
 logging_steps = 100
 early_stopping_patience = 3
 seed = 42
-📊 Features
-Data Processing
-Arabic Text Normalization: Handles various Arabic text variations and diacritics
-
-Automatic Dataset Loading: Downloads and processes the Hugging Face dataset
-
-Data Splitting: Automatic train/validation/test splits (70/15/15)
-
-DataLoader Integration: Efficient batching with PyTorch DataLoader
-
-Memory Optimization: Pin memory for faster GPU data transfer
-
-Class Imbalance Handling: WeightedRandomSampler for oversampling minority classes
-
-Class Weight Computation: Automatic calculation of class weights for weighted loss
-
-Model Architecture
-MARBERT v2: Pre-trained Arabic BERT
-
-just srnd me the read me file change
-Arabic Hate Speech Detection using MARBERT
-A complete deep learning project for detecting hate speech in Arabic text using the MARBERT model from Hugging Face Transformers. This project features advanced CUDA support, mixed precision training, and comprehensive evaluation tools.
-
-🎯 Project Overview
-This project implements a state-of-the-art Arabic hate speech detection system using:
-
-Model: aubmindlab/bert-base-marbertv02 (MARBERT v2)
-
-Dataset: manueltonneau/arabic-hate-speech-superset
-
-Framework: PyTorch + Hugging Face Transformers
-
-Task: Binary classification (Hate Speech vs. Not Hate Speech)
-
-Hardware: Full CUDA support with mixed precision training
-
-Performance: Optimized for both CPU and GPU execution
-
-📁 Project Structure
-text
-arabic_hate_speech_detection/
-├── data/                          # Data storage and sample datasets
-│   └── sample_arabic_hate_speech/ # Sample data files
-│       ├── train.json            # Training data
-│       └── test.json             # Test data
-├── models/                        # Trained model checkpoints
-│   ├── marbert_hate_speech_model_epoch_*.pt  # Epoch checkpoints
-│   └── best_marbert_model.pt     # Best model checkpoint
-├── results/                       # Training logs, metrics, and plots
-│   ├── training.log              # Training progress logs
-│   ├── loss_curve.png            # Training curves visualization
-│   ├── confusion_matrix.png      # Confusion matrix plot
-│   ├── metrics.json              # Detailed metrics
-│   └── evaluation_results.json   # Complete evaluation results
-├── src/                          # Source code
-│   ├── __init__.py
-│   ├── config.py                 # Configuration parameters and device settings
-│   ├── dataset.py                # Data loading and preprocessing
-│   ├── model.py                  # MARBERT model definition and management
-│   ├── train.py                  # Training pipeline with mixed precision
-│   ├── evaluate.py               # Comprehensive evaluation pipeline
-│   └── utils.py                  # Utility functions and device management
-├── main.py                       # Main entry point with CLI interface
-├── requirements.txt              # Python dependencies
-├── CUDA_GUIDE.md                 # Detailed CUDA usage guide
-├── *.log                         # Various log files
-└── README.md                     # This file
-🚀 Quick Start
-1. Installation
-bash
-# Clone or download the project
-cd arabic_hate_speech_detection
+```
+
+## 📊 Features
+
+### Data Processing
+
+- **Arabic Text Normalization**: Handles various Arabic text variations and diacritics
+- **Automatic Dataset Loading**: Downloads and processes the Hugging Face dataset
+- **Data Splitting**: Automatic train/validation/test splits (70/15/15)
+- **DataLoader Integration**: Efficient batching with PyTorch DataLoader
+- **Memory Optimization**: Pin memory for faster GPU data transfer
+- **Class Imbalance Handling**: WeightedRandomSampler for oversampling minority classes
+- **Class Weight Computation**: Automatic calculation of class weights for weighted loss
+
+### Model Architecture
+
+- **AraBERT v2**: Pre-trained Arabic BERT model
+- **Custom Classification Head**: Dropout + Linear layer with Xavier initialization
+- **Flexible Configuration**: Support for freezing BERT parameters
+- **Model Checkpointing**: Automatic saving of best models and epoch checkpoints
+- **Parameter Management**: Comprehensive model state management
+- **Multiple Loss Functions**: Support for Cross-Entropy, Weighted Cross-Entropy, and Focal Loss
+- **Configurable Loss**: Easy switching between loss functions via configuration
+
+### Training Features
+
+- **Mixed Precision Training**: ~2x faster training with ~50% less memory usage
+- **Device Management**: Automatic CUDA/CPU detection and selection
+- **Progress Tracking**: Real-time training progress with tqdm
+- **Learning Rate Scheduling**: Linear warmup + decay
+- **Early Stopping**: Prevents overfitting with configurable patience
+- **Gradient Clipping**: Stabilizes training with gradient norm clipping
+- **Comprehensive Logging**: Detailed training logs with device information
+- **Reproducibility**: Fixed random seeds for consistent results
+
+### Evaluation Metrics
+
+- **Accuracy**: Overall classification accuracy
+- **Precision, Recall, F1-Score**: Per-class and weighted metrics
+- **Confusion Matrix**: Visual analysis of predictions
+- **Confidence Analysis**: Prediction confidence statistics and analysis
+- **Classification Report**: Detailed performance breakdown
+- **Error Analysis**: Most confident correct/incorrect predictions
+- **Per-Class Analysis**: Detailed metrics for each class
+- **Threshold Tuning**: Configurable probability thresholds for classification
+- **Multiple Threshold Evaluation**: Test performance across different thresholds
+- **JSON Serialization**: Proper serialization of all metrics for easy analysis
+
+### Hardware Optimization
+
+- **CUDA Support**: Full GPU acceleration with automatic device selection
+- **Mixed Precision**: Automatic mixed precision training on compatible GPUs
+- **Memory Management**: Optimized memory usage with pin memory
+- **Multi-Device Support**: Support for specific GPU selection (cuda:0, cuda:1, etc.)
+- **CPU Fallback**: Automatic fallback to CPU when CUDA is unavailable
+
+### Visualization
+
+- **Training Curves**: Loss and accuracy plots with high-resolution output
+- **Confusion Matrix**: Visual prediction analysis with proper labeling
+- **Automatic Saving**: All plots saved to `results/` directory
+- **Device Information**: Comprehensive device status reporting
+
+## 🚀 CUDA and Device Configuration
+
+### Device Selection
 
-# Install dependencies
-pip install -r requirements.txt
-2. Training
-bash
-# Train the model with default settings (automatic device selection)
-python main.py --mode train
-
-# Train with custom parameters
-python main.py --mode train --batch-size 32 --learning-rate 3e-5 --epochs 5
-
-# Train with frozen BERT (faster, less accurate)
-python main.py --mode train --freeze-bert --dropout-rate 0.2
-
-# Train with specific device
-python main.py --mode train --device cuda:0
-
-# Train with mixed precision (enabled by default on CUDA)
-python main.py --mode train --mixed-precision
-
-# Force CPU usage (for debugging)
-python main.py --mode train --force-cpu
-
-# Train with different loss functions (configure in config.json)
-# Set "loss_function": "weighted" for class imbalance
-# Set "loss_function": "focal" for hard examples
-# Set "use_sampler": true for oversampling
-3. Evaluation
-bash
-# Evaluate the trained model
-python main.py --mode evaluate
-
-# Evaluate with specific device
-python main.py --mode evaluate --device cuda:0
-
-# Evaluate with custom batch size
-python main.py --mode evaluate --batch-size 32
-
-# Evaluate with custom threshold (configure in config.json)
-# Set "threshold": 0.3 for more sensitive detection
-# Set "threshold": 0.7 for more conservative detection
-4. Prediction
-bash
-# Predict on a single text
-python main.py --mode predict --text "هذا نص عربي للاختبار"
-
-# Example predictions
-python main.py --mode predict --text "أحب هذا المكان"
-python main.py --mode predict --text "أنت شخص سيء جداً"
-
-# Predict with specific device
-python main.py --mode predict --text "النص هنا" --device cuda:0
-🆕 Enhanced Features
-Loss Functions
-The project now supports multiple loss functions to handle different scenarios:
-
-Cross-Entropy Loss (ce): Standard loss for balanced datasets
-
-Weighted Cross-Entropy (weighted): Automatically computes class weights for imbalanced datasets
-
-Focal Loss (focal): Advanced loss function that focuses on hard-to-classify examples
-
-Threshold Tuning
-Configure probability thresholds for classification:
-
-Default: Uses argmax (threshold = 0.5)
-
-Custom Threshold: Set any threshold between 0.0 and 1.0
-
-Multiple Threshold Testing: Evaluate performance across different thresholds
-
-Best Threshold Selection: Automatically find optimal threshold based on F1-score
-
-Class Imbalance Handling
-Advanced techniques for handling imbalanced datasets:
-
-WeightedRandomSampler: Oversamples minority class during training
-
-Class Weight Computation: Automatic calculation of inverse frequency weights
-
-Configurable Sampling: Enable/disable weighted sampling via configuration
-
-Configuration Options
-New configuration parameters in config.json:
-
-json
-{
-  "loss_function": "ce", // "ce", "weighted", or "focal"
-  "threshold": 0.5, // Probability threshold for classification
-  "use_sampler": false, // Enable WeightedRandomSampler
-  "focal_alpha": 1.0, // Alpha parameter for focal loss
-  "focal_gamma": 2.0 // Gamma parameter for focal loss
-}
-⚙️ Configuration
-The project uses a centralized configuration system in src/config.py and config.json. Key parameters:
-
-python
-# Model Configuration
-model_name = "aubmindlab/bert-base-marbertv02"
-max_length = 128
-num_labels = 2
-
-# Training Configuration
-batch_size = 16
-learning_rate = 2e-5
-num_epochs = 3
-warmup_steps = 100
-weight_decay = 0.01
-
-# Data Configuration
-dataset_name = "manueltonneau/arabic-hate-speech-superset"
-validation_split = 0.1
-
-# Device Configuration
-device = "auto"  # auto, cuda, cuda:0, cpu
-force_cpu = False
-mixed_precision = True
-dataloader_pin_memory = True
-
-# Training Settings
-save_steps = 500
-eval_steps = 500
-logging_steps = 100
-early_stopping_patience = 3
-seed = 42
-📊 Features
-Data Processing
-Arabic Text Normalization: Handles various Arabic text variations and diacritics
-
-Automatic Dataset Loading: Downloads and processes the Hugging Face dataset
-
-Data Splitting: Automatic train/validation/test splits (70/15/15)
-
-DataLoader Integration: Efficient batching with PyTorch DataLoader
-
-Memory Optimization: Pin memory for faster GPU data transfer
-
-Class Imbalance Handling: WeightedRandomSampler for oversampling minority classes
-
-Class Weight Computation: Automatic calculation of class weights for weighted loss
-
-Model Architecture
-MARBERT v2: Pre-trained Arabic BERT model
-
-Custom Classification Head: Dropout + Linear layer with Xavier initialization
-
-Flexible Configuration: Support for freezing BERT parameters
-
-Model Checkpointing: Automatic saving of best models and epoch checkpoints
-
-Parameter Management: Comprehensive model state management
-
-Multiple Loss Functions: Support for Cross-Entropy, Weighted Cross-Entropy, and Focal Loss
-
-Configurable Loss: Easy switching between loss functions via configuration
-
-Training Features
-Mixed Precision Training: ~2x faster training with ~50% less memory usage
-
-Device Management: Automatic CUDA/CPU detection and selection
-
-Progress Tracking: Real-time training progress with tqdm
-
-Learning Rate Scheduling: Linear warmup + decay
-
-Early Stopping: Prevents overfitting with configurable patience
-
-Gradient Clipping: Stabilizes training with gradient norm clipping
-
-Comprehensive Logging: Detailed training logs with device information
-
-Reproducibility: Fixed random seeds for consistent results
-
-Evaluation Metrics
-Accuracy: Overall classification accuracy
-
-Precision, Recall, F1-Score: Per-class and weighted metrics
-
-Confusion Matrix: Visual analysis of predictions
-
-Confidence Analysis: Prediction confidence statistics and analysis
-
-Classification Report: Detailed performance breakdown
-
-Error Analysis: Most confident correct/incorrect predictions
-
-Per-Class Analysis: Detailed metrics for each class
-
-Threshold Tuning: Configurable probability thresholds for classification
-
-Multiple Threshold Evaluation: Test performance across different thresholds
-
-JSON Serialization: Proper serialization of all metrics for easy analysis
-
-Hardware Optimization
-CUDA Support: Full GPU acceleration with automatic device selection
-
-Mixed Precision: Automatic mixed precision training on compatible GPUs
-
-Memory Management: Optimized memory usage with pin memory
-
-Multi-Device Support: Support for specific GPU selection (cuda:0, cuda:1, etc.)
-
-CPU Fallback: Automatic fallback to CPU when CUDA is unavailable
-
-Visualization
-Training Curves: Loss and accuracy plots with high-resolution output
-
-Confusion Matrix: Visual prediction analysis with proper labeling
-
-Automatic Saving: All plots saved to results/ directory
-
-Device Information: Comprehensive device status reporting
-
-🚀 CUDA and Device Configuration
-Device Selection
 The project supports multiple device configurations:
 
-Device Option	Description	Use Case
-"auto"	Automatically select best available device	Recommended
-"cuda"	Use first available GPU	When you want GPU specifically
-"cuda:0"	Use specific GPU (GPU 0)	Multi-GPU systems
-"cpu"	Force CPU usage	Debugging or when GPU has issues
-CUDA Features
-Mixed Precision Training: Enabled by default on CUDA-compatible GPUs
+| Device Option | Description                                | Use Case                         |
+| ------------- | ------------------------------------------ | -------------------------------- |
+| `"auto"`      | Automatically select best available device | **Recommended**                  |
+| `"cuda"`      | Use first available GPU                    | When you want GPU specifically   |
+| `"cuda:0"`    | Use specific GPU (GPU 0)                   | Multi-GPU systems                |
+| `"cpu"`       | Force CPU usage                            | Debugging or when GPU has issues |
 
-Memory Optimization: Pin memory for faster CPU→GPU data transfer
+### CUDA Features
 
-Automatic Detection: Detects CUDA availability and falls back gracefully
+- **Mixed Precision Training**: Enabled by default on CUDA-compatible GPUs
+- **Memory Optimization**: Pin memory for faster CPU→GPU data transfer
+- **Automatic Detection**: Detects CUDA availability and falls back gracefully
+- **Performance Monitoring**: Built-in GPU memory and performance tracking
 
-Performance Monitoring: Built-in GPU memory and performance tracking
+### Quick CUDA Commands
 
-Quick CUDA Commands
-bash
+```bash
 # Check CUDA status
 python -c "import torch; print('CUDA available:', torch.cuda.is_available())"
 
@@ -492,12 +286,17 @@ python main.py --mode train --force-cpu
 
 # Use specific GPU
 python main.py --mode train --device cuda:0
-For detailed CUDA configuration, see CUDA_GUIDE.md.
+```
 
-🔧 Usage Examples
-Using Enhanced Features
-Switching Loss Functions
-python
+For detailed CUDA configuration, see [CUDA_GUIDE.md](CUDA_GUIDE.md).
+
+## 🔧 Usage Examples
+
+### Using Enhanced Features
+
+#### Switching Loss Functions
+
+```python
 # In config.json, set the loss function:
 {
   "loss_function": "weighted",  # For class imbalance
@@ -510,8 +309,11 @@ python
   "focal_alpha": 1.0,
   "focal_gamma": 2.0
 }
-Threshold Tuning
-python
+```
+
+#### Threshold Tuning
+
+```python
 # In config.json, set custom threshold:
 {
   "threshold": 0.3  # More sensitive to hate speech
@@ -521,8 +323,11 @@ python
 {
   "threshold": 0.7  # More conservative
 }
-Class Imbalance Handling
-python
+```
+
+#### Class Imbalance Handling
+
+```python
 # Enable weighted sampling and loss:
 {
   "loss_function": "weighted",
@@ -533,8 +338,11 @@ python
 # 1. Compute class weights from training data
 # 2. Use WeightedRandomSampler for oversampling
 # 3. Apply weighted loss during training
-Training with Custom Settings
-python
+```
+
+### Training with Custom Settings
+
+```python
 from src.config import Config
 from src.train import Trainer
 from src.dataset import DataProcessor
@@ -555,8 +363,11 @@ train_loader, val_loader, test_loader = data_processor.create_dataloaders(
 # Train model
 trainer = Trainer(config)
 results = trainer.train(train_loader, val_loader)
-Custom Prediction
-python
+```
+
+### Custom Prediction
+
+```python
 from src.model import ModelManager
 from src.utils import clean_text
 from transformers import AutoTokenizer
@@ -577,48 +388,46 @@ with torch.no_grad():
     outputs = model(encoding['input_ids'], encoding['attention_mask'])
     prediction = torch.argmax(outputs['logits'], dim=-1)
     confidence = torch.softmax(outputs['logits'], dim=-1)
-📈 Results
+```
+
+## 📈 Results
+
 The model typically achieves:
 
-Accuracy: 85-92% on the test set
+- **Accuracy**: 85-92% on the test set
+- **F1-Score**: 0.85-0.92 (weighted)
+- **Training Time**:
+  - CPU: ~2-4 hours
+  - GPU (CUDA): ~30-60 minutes
+  - GPU (Mixed Precision): ~15-30 minutes
 
-F1-Score: 0.85-0.92 (weighted)
+### Performance Benchmarks
 
-Training Time:
+| Hardware              | Batch Size | Training Time | Memory Usage | Speedup |
+| --------------------- | ---------- | ------------- | ------------ | ------- |
+| CPU                   | 16         | ~3 hours      | ~4GB RAM     | 1x      |
+| GPU (CUDA)            | 16         | ~45 minutes   | ~2GB VRAM    | 4x      |
+| GPU (Mixed Precision) | 32         | ~25 minutes   | ~1.5GB VRAM  | 7x      |
 
-CPU: ~2-4 hours
+### Output Files
 
-GPU (CUDA): ~30-60 minutes
-
-GPU (Mixed Precision): ~15-30 minutes
-
-Performance Benchmarks
-Hardware	Batch Size	Training Time	Memory Usage	Speedup
-CPU	16	~3 hours	~4GB RAM	1x
-GPU (CUDA)	16	~45 minutes	~2GB VRAM	4x
-GPU (Mixed Precision)	32	~25 minutes	~1.5GB VRAM	7x
-Output Files
 Results are automatically saved to:
 
-results/training.log: Detailed training logs
+- `results/training.log`: Detailed training logs
+- `results/loss_curve.png`: Training and validation curves
+- `results/confusion_matrix.png`: Confusion matrix visualization
+- `results/metrics.json`: Detailed metrics and statistics
+- `results/evaluation_results.json`: Complete evaluation analysis
+- `models/best_arabert_model.pt`: Best model checkpoint
+- `models/arabert_hate_speech_model_epoch_*.pt`: Epoch checkpoints
 
-results/loss_curve.png: Training and validation curves
+## 🛠️ Advanced Usage
 
-results/confusion_matrix.png: Confusion matrix visualization
+### Custom Dataset
 
-results/metrics.json: Detailed metrics and statistics
+To use your own dataset, modify the `load_dataset` method in `src/dataset.py`:
 
-results/evaluation_results.json: Complete evaluation analysis
-
-models/best_marbert_model.pt: Best model checkpoint
-
-models/marbert_hate_speech_model_epoch_*.pt: Epoch checkpoints
-
-🛠️ Advanced Usage
-Custom Dataset
-To use your own dataset, modify the load_dataset method in src/dataset.py:
-
-python
+```python
 def load_custom_dataset(self, data_path: str):
     # Load your custom dataset
     df = pd.read_csv(data_path)
@@ -630,93 +439,103 @@ def load_custom_dataset(self, data_path: str):
     # Create datasets
     train_dataset = ArabicHateSpeechDataset(texts, labels, self.tokenizer)
     return train_dataset
-Model Fine-tuning
+```
+
+### Model Fine-tuning
+
 For fine-tuning on specific domains:
 
-python
+```python
 # Load pre-trained model
 model = ArabicHateSpeechClassifier(
-    model_name="aubmindlab/bert-base-marbertv02",
+    model_name="aubmindlab/bert-base-arabertv02",
     num_labels=2,
     freeze_bert=False  # Allow fine-tuning
 )
 
 # Use lower learning rate for fine-tuning
 config.learning_rate = 1e-5
-Hyperparameter Tuning
+```
+
+### Hyperparameter Tuning
+
 Key hyperparameters to tune:
 
-learning_rate: 1e-5 to 5e-5
+- `learning_rate`: 1e-5 to 5e-5
+- `batch_size`: 8, 16, 32, 64
+- `max_length`: 64, 128, 256
+- `dropout_rate`: 0.1, 0.2, 0.3
+- `warmup_steps`: 50, 100, 200
 
-batch_size: 8, 16, 32, 64
+## 🐛 Troubleshooting
 
-max_length: 64, 128, 256
+### Common Issues
 
-dropout_rate: 0.1, 0.2, 0.3
+1. **CUDA Out of Memory**
 
-warmup_steps: 50, 100, 200
+   ```bash
+   # Reduce batch size
+   python main.py --mode train --batch-size 8
 
-🐛 Troubleshooting
-Common Issues
-CUDA Out of Memory
+   # Or reduce batch size in config.py
+   batch_size: int = 8
 
-bash
-# Reduce batch size
-python main.py --mode train --batch-size 8
+   # Disable mixed precision temporarily
+   mixed_precision: bool = False
+   ```
 
-# Or reduce batch size in config.py
-batch_size: int = 8
+2. **CUDA Not Available**
 
-# Disable mixed precision temporarily
-mixed_precision: bool = False
-CUDA Not Available
+   ```bash
+   # Check CUDA installation
+   python -c "import torch; print('CUDA available:', torch.cuda.is_available())"
 
-bash
-# Check CUDA installation
-python -c "import torch; print('CUDA available:', torch.cuda.is_available())"
+   # Force CPU usage
+   python main.py --mode train --force-cpu
 
-# Force CPU usage
-python main.py --mode train --force-cpu
+   # Reinstall PyTorch with CUDA support
+   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+   ```
 
-# Reinstall PyTorch with CUDA support
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
-Dataset Download Issues
+3. **Dataset Download Issues**
 
-bash
-# Check internet connection and Hugging Face access
-# The dataset will be cached after first download
+   ```bash
+   # Check internet connection and Hugging Face access
+   # The dataset will be cached after first download
 
-# Clear cache if needed
-rm -rf ~/.cache/huggingface/datasets/
-Model Loading Errors
+   # Clear cache if needed
+   rm -rf ~/.cache/huggingface/datasets/
+   ```
 
-bash
-# Ensure the model is trained first
-python main.py --mode train
-python main.py --mode evaluate
+4. **Model Loading Errors**
 
-# Check if model files exist
-ls -la models/
-Memory Issues on CPU
+   ```bash
+   # Ensure the model is trained first
+   python main.py --mode train
+   python main.py --mode evaluate
 
-bash
-# Reduce batch size
-python main.py --mode train --batch-size 4
+   # Check if model files exist
+   ls -la models/
+   ```
 
-# Use smaller model or freeze BERT
-python main.py --mode train --freeze-bert
-Performance Tips
-Use GPU: Ensure CUDA is available for faster training
+5. **Memory Issues on CPU**
 
-Batch Size: Increase batch size if you have more GPU memory (16→32→64)
+   ```bash
+   # Reduce batch size
+   python main.py --mode train --batch-size 4
 
-Mixed Precision: Enabled by default on CUDA-compatible GPUs
+   # Use smaller model or freeze BERT
+   python main.py --mode train --freeze-bert
+   ```
 
-Pin Memory: Keep enabled for faster data loading
+### Performance Tips
 
-Monitor Resources: Use nvidia-smi to monitor GPU usage
-
-Early Stopping: Adjust patience based on
+1. **Use GPU**: Ensure CUDA is available for faster training
+2. **Batch Size**: Increase batch size if you have more GPU memory (16→32→64)
+3. **Mixed Precision**: Enabled by default on CUDA-compatible GPUs
+4. **Pin Memory**: Keep enabled for faster data loading
+5. **Monitor Resources**: Use `nvidia-smi` to monitor GPU usage
+6. **Early Stopping**: Adjust patience based on your dataset size
 
 ### Debugging Commands
 
@@ -844,7 +663,7 @@ This project is open source and available under the MIT License.
 
 ## 🙏 Acknowledgments
 
-- **MARBERT Team**: For the excellent pre-trained Arabic BERT model (`aubmindlab/bert-base-marbertv02`)
+- **AraBERT Team**: For the excellent pre-trained Arabic BERT model (`aubmindlab/bert-base-arabertv02`)
 - **Hugging Face**: For the transformers and datasets libraries
 - **Dataset Authors**: For providing the Arabic hate speech dataset (`manueltonneau/arabic-hate-speech-superset`)
 - **PyTorch Team**: For the deep learning framework and CUDA support
@@ -889,7 +708,7 @@ python main.py --mode predict --text "النص العربي هنا"
 - `src/config.py`: Configuration settings
 - `CUDA_GUIDE.md`: Detailed CUDA usage guide
 - `results/training.log`: Training progress logs
-- `models/best_marbert_model.pt`: Best trained model
+- `models/best_arabert_model.pt`: Best trained model
 
 ---
 
