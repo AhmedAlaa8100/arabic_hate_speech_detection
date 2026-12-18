@@ -10,8 +10,8 @@ from tqdm import tqdm
 import time
 import json
 import os
-from typing import Dict, List, Tuple, Any
 import logging
+from typing import Dict, List, Tuple, Any, Optional  
 
 # Import for mixed precision training
 try:
@@ -82,7 +82,7 @@ class Trainer:
             Tuple of (model, optimizer, scheduler)
         """
         # Create model
-        model = self.model_manager.create_model(freeze_bert, dropout_rate, class_weights)
+        model = self.model_manager.create_model(freeze_bert, dropout_rate)
         
         # Setup optimizer
         optimizer = torch.optim.AdamW(

@@ -7,7 +7,7 @@ import sys
 import os
 import logging
 from typing import Optional
-
+import torch
 # Add src to path
 sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
 
@@ -191,7 +191,7 @@ def predict_text(config: Config, text: str) -> dict:
 def main():
     """Main function."""
     parser = argparse.ArgumentParser(
-        description="Arabic Hate Speech Detection using AraBERT"
+        description="Arabic Hate Speech Detection using Marbert"
     )
     
     parser.add_argument(
